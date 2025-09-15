@@ -14,7 +14,178 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      datasets: {
+        Row: {
+          created_at: string
+          description: string | null
+          file_size: number | null
+          file_type: string
+          file_url: string
+          id: string
+          name: string
+          status: string | null
+          updated_at: string
+          uploaded_by: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          file_size?: number | null
+          file_type: string
+          file_url: string
+          id?: string
+          name: string
+          status?: string | null
+          updated_at?: string
+          uploaded_by: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          file_size?: number | null
+          file_type?: string
+          file_url?: string
+          id?: string
+          name?: string
+          status?: string | null
+          updated_at?: string
+          uploaded_by?: string
+        }
+        Relationships: []
+      }
+      models: {
+        Row: {
+          accuracy: number | null
+          algorithm: string
+          confusion_matrix: Json | null
+          created_at: string
+          dataset_id: string | null
+          f1_score: number | null
+          id: string
+          model_file_url: string | null
+          name: string
+          precision_score: number | null
+          recall_score: number | null
+          status: string | null
+          trained_by: string
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          accuracy?: number | null
+          algorithm: string
+          confusion_matrix?: Json | null
+          created_at?: string
+          dataset_id?: string | null
+          f1_score?: number | null
+          id?: string
+          model_file_url?: string | null
+          name: string
+          precision_score?: number | null
+          recall_score?: number | null
+          status?: string | null
+          trained_by: string
+          updated_at?: string
+          version: string
+        }
+        Update: {
+          accuracy?: number | null
+          algorithm?: string
+          confusion_matrix?: Json | null
+          created_at?: string
+          dataset_id?: string | null
+          f1_score?: number | null
+          id?: string
+          model_file_url?: string | null
+          name?: string
+          precision_score?: number | null
+          recall_score?: number | null
+          status?: string | null
+          trained_by?: string
+          updated_at?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "models_dataset_id_fkey"
+            columns: ["dataset_id"]
+            isOneToOne: false
+            referencedRelation: "datasets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      predictions: {
+        Row: {
+          confidence: number | null
+          created_at: string
+          id: string
+          image_url: string | null
+          input_data: Json
+          model_id: string | null
+          predicted_species: string
+          user_id: string | null
+        }
+        Insert: {
+          confidence?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          input_data: Json
+          model_id?: string | null
+          predicted_species: string
+          user_id?: string | null
+        }
+        Update: {
+          confidence?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          input_data?: Json
+          model_id?: string | null
+          predicted_species?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "predictions_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "models"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          role: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          role?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          role?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
